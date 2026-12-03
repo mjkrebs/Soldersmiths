@@ -1,0 +1,8 @@
+# Files that must not be published
+.git
+.gitignore
+.wrangler
+.assetsignore
+node_modules
+wrangler.jsonc
+*.md
