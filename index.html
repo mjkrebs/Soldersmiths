@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soldersmiths — Electronics Repair</title>
 <meta name="description" content="Soldersmiths repairs phones, laptops, consoles and audio gear. Board-level fixes, honest quotes, no fix no fee.">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soldersmiths — Electronics Repair">
+<meta property="og:description" content="Board-level repairs for phones, laptops, consoles and audio gear. No fix, no fee.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23111'/><circle cx='16' cy='16' r='6' fill='none' stroke='%23ff8a1f' stroke-width='3'/><path d='M16 2v8M16 22v8M2 16h8M22 16h8' stroke='%23ff8a1f' stroke-width='3'/></svg>">
 <style>
   :root{
@@ -14,7 +18,7 @@
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
   body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
@@ -30,6 +34,10 @@
   .btn{display:inline-block;background:var(--accent);color:#111;font-weight:600;padding:12px 20px;border-radius:8px;text-decoration:none;font-size:15px;transition:transform .15s}
   .btn:hover{transform:translateY(-1px)}
   .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);font:inherit;font-size:14px;padding:7px 12px;cursor:pointer}
+  .skip{position:absolute;left:-9999px;top:0;z-index:20;background:var(--accent);color:#111;padding:10px 16px}
+  .skip:focus{left:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   nav .btn{padding:8px 14px;font-size:14px}
 
   /* hero */
@@ -37,6 +45,7 @@
   .hero::before{content:"";position:absolute;inset:0;
     background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
     background-size:40px 40px;opacity:.35;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 65%);
     mask-image:radial-gradient(ellipse at 70% 40%,#000 0%,transparent 65%)}
   .hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
   .tag{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;gap:8px}
@@ -56,6 +65,7 @@
   .stat span{font-size:13px;color:var(--muted)}
 
   section{padding:88px 0}
+  section.flush{padding-top:0}
   .eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);margin-bottom:10px}
   h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.025em;line-height:1.1;margin-bottom:14px}
   .sub{color:var(--muted);max-width:36em;margin-bottom:44px}
@@ -84,20 +94,32 @@
   .step h3{font-size:17px;margin:8px 0 4px}
   .step p{color:var(--muted);font-size:15px}
 
+  /* faq */
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq details:first-child{border-top:1px solid var(--line)}
+  .faq summary{padding:18px 0;font-weight:500;cursor:pointer}
+  .faq p{color:var(--muted);padding-bottom:18px;max-width:40em}
+
   /* contact */
   .contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .contact .card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:15px}
   .contact dt{color:var(--muted);font-family:var(--mono);font-size:13px;padding-top:2px}
   .hours{width:100%;border-collapse:collapse;font-size:15px}
-  .hours td{padding:8px 0;border-bottom:1px solid var(--line)}
+  .hours th{text-align:left;font-weight:400}
+  .hours th,.hours td{padding:8px 0;border-bottom:1px solid var(--line)}
   .hours td:last-child{text-align:right;font-family:var(--mono);color:var(--muted)}
-  .hours tr:last-child td{border-bottom:0}
+  .hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
 
   footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
   @media (max-width:860px){
-    nav ul{display:none}
+    nav{gap:12px}
+    .logo{margin-right:auto}
+    .menu{display:block}
+    nav ul{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px 24px;background:var(--panel);border-bottom:1px solid var(--line);font-size:16px}
+    nav ul.open{display:flex}
+    nav ul a{display:block;padding:12px 0}
     .hero{padding:64px 0}
     .hero .wrap{grid-template-columns:1fr}
     .board{justify-self:start;max-width:320px}
@@ -107,27 +129,42 @@
     .stat:nth-child(2){border-right:0}
     .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
   }
+  @media (max-width:520px){
+    section{padding:64px 0}
+    .steps{grid-template-columns:1fr}
+    .row{padding:16px 18px}
+    nav .btn{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.card{transition:none}
+    .btn:hover{transform:none}
+    .pulse{display:none}
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header>
-  <nav class="wrap">
+  <nav class="wrap" aria-label="Main">
     <a class="logo" href="#">
       <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d1f23"/><circle cx="16" cy="16" r="6" fill="none" stroke="#ff8a1f" stroke-width="3"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="#ff8a1f" stroke-width="3"/></svg>
       Soldersmiths
     </a>
-    <ul>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul id="nav-links">
       <li><a href="#services">Services</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn" href="#contact">Get a quote</a>
   </nav>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div>
@@ -154,8 +191,9 @@
         <text x="220" y="156" text-anchor="middle" font-family="monospace" font-size="13" fill="#777">SS-01</text>
         <g fill="#d9a441"><circle cx="40" cy="60" r="6"/><circle cx="40" cy="240" r="6"/><circle cx="360" cy="60" r="6"/><circle cx="360" cy="240" r="6"/><circle cx="200" cy="40" r="5"/><circle cx="200" cy="260" r="5"/></g>
         <rect x="70" y="150" width="34" height="14" rx="3" fill="#6b4f2a"/><rect x="300" y="120" width="14" height="34" rx="3" fill="#2a4a6b"/>
-        <circle cx="120" cy="120" r="7" fill="#ff8a1f"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
-        <circle cx="120" cy="120" r="16" fill="#ff8a1f" opacity=".15"><animate attributeName="r" values="10;22;10" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="120" r="7" fill="#ff8a1f"/>
+        <circle class="pulse" cx="120" cy="120" r="7" fill="#13261d" opacity="0"><animate attributeName="opacity" values="0;.75;0" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle class="pulse" cx="120" cy="120" r="16" fill="#ff8a1f" opacity=".15"><animate attributeName="r" values="10;22;10" dur="1.6s" repeatCount="indefinite"/></circle>
       </svg>
     </div>
   </section>
@@ -176,32 +214,32 @@
       <p class="sub">We do more than swap parts. We find the faulty component and replace that, so a repair usually costs a fraction of a new device.</p>
       <div class="grid">
         <div class="card">
-          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
           <h3>Phones &amp; tablets</h3>
           <p>Cracked screens, dead batteries, charging ports, cameras, and phones that won't power on.</p>
         </div>
         <div class="card">
-          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1 20h22"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M1 20h22"/></svg>
           <h3>Laptops</h3>
           <p>Liquid damage, no-power faults, hinges, keyboards, fans, and SSD upgrades or data recovery.</p>
         </div>
         <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/></svg>
           <h3>Consoles &amp; controllers</h3>
           <p>HDMI ports, overheating, stick drift, and disc drives. We handle current and retro hardware.</p>
         </div>
         <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="1.5"/><rect x="17" y="14" width="5" height="7" rx="1.5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="1.5"/><rect x="17" y="14" width="5" height="7" rx="1.5"/></svg>
           <h3>Audio gear</h3>
           <p>Amps, pedals, synths, headphones and speakers. We fix scratchy pots, hum and dead channels.</p>
         </div>
         <div class="card">
-          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
           <h3>Board-level &amp; microsoldering</h3>
           <p>We repair chips and traces that other shops have given up on. Bring us the hard cases.</p>
         </div>
         <div class="card">
-          <svg viewBox="0 0 24 24"><path d="M12 2v6M12 22v-4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M12 22v-4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/></svg>
           <h3>Custom &amp; mods</h3>
           <p>We fit battery upgrades, replace capacitors, swap in new shells, and take on one-off builds.</p>
         </div>
@@ -209,7 +247,7 @@
     </div>
   </section>
 
-  <section id="pricing" style="padding-top:0">
+  <section id="pricing" class="flush">
     <div class="wrap">
       <p class="eyebrow">// pricing</p>
       <h2>Straightforward prices</h2>
@@ -227,7 +265,7 @@
     </div>
   </section>
 
-  <section id="how" style="padding-top:0">
+  <section id="how" class="flush">
     <div class="wrap">
       <p class="eyebrow">// process</p>
       <h2>How it works</h2>
@@ -241,7 +279,22 @@
     </div>
   </section>
 
-  <section id="contact" style="padding-top:0">
+  <section id="faq" class="flush">
+    <div class="wrap">
+      <p class="eyebrow">// faq</p>
+      <h2>Common questions</h2>
+      <p class="sub">Quick answers before you get in touch.</p>
+      <div class="faq">
+        <details><summary>How much does diagnosis cost?</summary><p>Nothing. We find the fault and send you a fixed quote before any work starts.</p></details>
+        <details><summary>What if you can't fix it?</summary><p>You don't pay. No fix, no fee.</p></details>
+        <details><summary>How long does a repair take?</summary><p>Usually 2–5 days.</p></details>
+        <details><summary>Is there a warranty?</summary><p>Yes. Every repair comes with a 90-day warranty.</p></details>
+        <details><summary>Can I post my device to you?</summary><p>Yes. Email us first and we'll send you a prepaid label.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="flush">
     <div class="wrap">
       <p class="eyebrow">// contact</p>
       <h2>Bring it to the bench</h2>
@@ -257,9 +310,9 @@
         </div>
         <div class="card">
           <table class="hours">
-            <tr><td>Monday – Friday</td><td>10:00 – 18:00</td></tr>
-            <tr><td>Saturday</td><td>10:00 – 15:00</td></tr>
-            <tr><td>Sunday</td><td>Closed</td></tr>
+            <tr><th scope="row">Monday – Friday</th><td>10:00 – 18:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>10:00 – 15:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
           </table>
         </div>
       </div>
@@ -274,6 +327,20 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  const menu = document.querySelector('.menu');
+  const links = document.getElementById('nav-links');
+  function setMenu(open){
+    links.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+  }
+  menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && links.classList.contains('open')) { setMenu(false); menu.focus(); }
+  });
+</script>
 </body>
 </html>
